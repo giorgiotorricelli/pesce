@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini - AI di Google</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+
+    <div class="container" id="main-ui">
+        <h1>Ciao, sono BooleAI</h1>
+        <div class="chat-box">
+            <input type="text" placeholder="Scrivi qui la tua domanda...">
+            <button id="submit-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="final-screen">
+        <h1 style="font-size: 4rem; -webkit-text-fill-color: white;">🐟 PESCE D'APRILE! 🐟</h1>
+        <h1 style="font-size: 4rem; -webkit-text-fill-color: white;">🐟 PUPPA!</h1>
+        <p>L'intelligenza artificiale non scappa... tu invece sei stato lentissimo!</p>
+        <button onclick="location.reload()" style="background: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer;">Riprova</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('submit-btn');
+        const phrases = [
+            "Quasi!", "Riprova, sarai più fortunato!", "Troppo lento!", 
+            "Mancato!", "Dai, un altro sforzo!", "Ci sei quasi...", 
+            "Non ce la farai mai!", "Mmm... riflessi pigri?", "Ops! È scappato."
+        ];
+        
+        let attempts = 0;
+        const maxAttempts = 10;
+
+        const showMockMessage = (x, y) => {
+            const msg = document.createElement('div');
+            msg.className = 'mock-msg';
+            msg.innerText = attempts === maxAttempts ? "Va bene, ho pietà. Cliccami ora!" : phrases[Math.floor(Math.random() * phrases.length)];
+            msg.style.left = `${x}px`;
+            msg.style.top = `${y}px`;
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2000);
+        };
+
+        const scappa = (e) => {
+            if (attempts >= maxAttempts) return; // Si ferma al decimo tentativo
+
+            attempts++;
+            const x = Math.random() * (window.innerWidth - 60);
+            const y = Math.random() * (window.innerHeight - 60);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+
+            showMockMessage(x, y - 50);
+        };
+
+        btn.addEventListener('mouseenter', scappa);
+
+        btn.addEventListener('click', (e) => {
+            if (attempts < maxAttempts) {
+                scappa();
+            } else {
+                // Esplosione finale
+                explode();
+            }
+        });
+
+        function explode() {
+            btn.style.display = 'none';
+            document.getElementById('final-screen').style.display = 'flex';
+            
+            // Crea coriandoli
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.innerText = ['🎉', '🎊', '🐟', '✨'][Math.floor(Math.random() * 4)];
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                document.getElementById('final-screen').appendChild(c);
+            }
+        }
+    </script>
+</body>
+</html>
